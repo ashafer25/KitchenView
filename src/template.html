@@ -170,653 +170,173 @@ body.cooking .step-text{font-size:clamp(1.5rem, 3vw + .8rem, 2.6rem); line-heigh
 <!-- The weekly planner replaces only this block each week. -->
 <script type="application/json" id="plan-data">
 {
-  "weekOf": "2026-11-16",
-  "weekLabel": "Week of November 16",
+  "weekOf": "2026-11-23",
+  "weekLabel": "Week of November 23",
   "sample": false,
   "meals": [
     {
-      "id": "mon",
-      "day": "Monday",
-      "kind": "fish",
-      "cuisine": "Mediterranean",
-      "name": "Halibut with Lemon-Caper Butter & Crispy Potatoes",
-      "blurb": "Golden seared halibut, crisp roasted potatoes and green beans, bright caper butter.",
-      "prep": 10,
-      "cook": 25,
-      "serves": 2,
+      "id": "mon", "day": "Monday", "kind": "veg", "cuisine": "Thai-inspired",
+      "name": "Crispy Peanut-Lime Tofu Noodle Bowls",
+      "blurb": "Golden tofu over rice noodles with crunchy vegetables and a creamy peanut-lime sauce.",
+      "prep": 10, "cook": 20, "serves": 2,
       "ingredients": [
-        {
-          "id": "potatoes",
-          "qty": "1 lb",
-          "item": "baby gold potatoes",
-          "note": "halved"
-        },
-        {
-          "id": "oil",
-          "qty": "3 tbsp",
-          "item": "olive oil"
-        },
-        {
-          "id": "salt",
-          "qty": "1 tsp",
-          "item": "kosher salt"
-        },
-        {
-          "id": "beans",
-          "qty": "12 oz",
-          "item": "green beans",
-          "note": "trimmed"
-        },
-        {
-          "id": "halibut",
-          "qty": "2",
-          "item": "halibut fillets",
-          "note": "about 6 oz each, thawed"
-        },
-        {
-          "id": "butter",
-          "qty": "3 tbsp",
-          "item": "butter"
-        },
-        {
-          "id": "garlic",
-          "qty": "2 cloves",
-          "item": "garlic",
-          "note": "thinly sliced"
-        },
-        {
-          "id": "capers",
-          "qty": "1½ tbsp",
-          "item": "capers",
-          "note": "drained"
-        },
-        {
-          "id": "lemon",
-          "qty": "1",
-          "item": "lemon",
-          "note": "zested and juiced"
-        },
-        {
-          "id": "parsley",
-          "qty": "2 tbsp",
-          "item": "parsley",
-          "note": "chopped"
-        }
+        {"id": "tofu", "qty": "1 block", "item": "extra-firm tofu", "note": "14 oz, patted very dry, cut into 1-inch cubes"},
+        {"id": "starch", "qty": "1 tbsp", "item": "cornstarch"},
+        {"id": "oil", "qty": "2 tbsp", "item": "avocado oil"},
+        {"id": "noodles", "qty": "4 oz", "item": "rice noodles", "note": "half the package"},
+        {"id": "edamame", "qty": "1 cup", "item": "shelled edamame", "note": "frozen is fine"},
+        {"id": "pb", "qty": "3 tbsp", "item": "creamy peanut butter"},
+        {"id": "tamari", "qty": "2 tbsp", "item": "tamari", "note": "gluten-free"},
+        {"id": "lime", "qty": "2", "item": "limes", "note": "juice 1½, cut the rest into wedges"},
+        {"id": "honey", "qty": "1 tbsp", "item": "honey or maple syrup"},
+        {"id": "ginger", "qty": "1 tsp", "item": "fresh ginger", "note": "finely grated"},
+        {"id": "sesame", "qty": "1 tsp", "item": "toasted sesame oil"},
+        {"id": "water", "qty": "3 tbsp", "item": "warm water"},
+        {"id": "carrot", "qty": "1 large", "item": "carrot", "note": "shredded or cut into matchsticks"},
+        {"id": "cuke", "qty": "½", "item": "seedless cucumber", "note": "thinly sliced"},
+        {"id": "scallion", "qty": "2", "item": "scallions", "note": "thinly sliced"},
+        {"id": "cilantro", "qty": "1 small handful", "item": "cilantro leaves"},
+        {"id": "peanuts", "qty": "2 tbsp", "item": "roasted peanuts", "note": "chopped"}
       ],
       "steps": [
-        {
-          "text": "Heat the oven to 425°F. Toss the potatoes with 2 tbsp oil and half the salt on a sheet pan, cut-side down. Roast 15 minutes.",
-          "uses": [
-            "potatoes",
-            "oil",
-            "salt"
-          ],
-          "timer": 15
-        },
-        {
-          "text": "Add the green beans to the pan and toss. Roast until the potatoes are golden and crisp.",
-          "uses": [
-            "beans"
-          ],
-          "timer": 12
-        },
-        {
-          "text": "Meanwhile, pat the halibut very dry and season with the rest of the salt. Heat the rest of the oil in a skillet over medium-high until it shimmers.",
-          "uses": [
-            "halibut",
-            "salt",
-            "oil"
-          ]
-        },
-        {
-          "text": "Sear the halibut until golden underneath, about 4 minutes. Flip and cook until it flakes, 3 to 4 minutes more. Move it to plates.",
-          "uses": [],
-          "timer": 4
-        },
-        {
-          "text": "Turn the heat to medium. Add the butter and garlic and cook until the butter smells nutty and turns light brown. Stir in the capers, lemon zest and lemon juice.",
-          "uses": [
-            "butter",
-            "garlic",
-            "capers",
-            "lemon"
-          ]
-        },
-        {
-          "text": "Spoon the lemon-caper butter over the fish and scatter the parsley. Serve with the potatoes and green beans.",
-          "uses": [
-            "parsley"
-          ]
-        }
+        {"text": "Bring a pot of water to a boil for the noodles. Toss the dry tofu cubes with the cornstarch and a pinch of salt.", "uses": ["tofu", "starch"]},
+        {"text": "Heat the oil in a large nonstick skillet over medium-high. Cook the tofu, turning every few minutes, until crisp and golden on most sides.", "uses": ["oil"], "timer": 10},
+        {"text": "Meanwhile, cook the noodles as the package says, adding the edamame for the last 2 minutes. Drain and rinse under cool water.", "uses": ["noodles", "edamame"]},
+        {"text": "Whisk the peanut butter, tamari, lime juice, honey, ginger, sesame oil and warm water until smooth and pourable.", "uses": ["pb", "tamari", "lime", "honey", "ginger", "sesame", "water"]},
+        {"text": "Toss the noodles and edamame with half the sauce. Pour the rest over the tofu in the pan and toss for 30 seconds to coat.", "uses": []},
+        {"text": "Pile the noodles into bowls. Top with the tofu, carrot, cucumber, scallions, cilantro and peanuts. Serve with lime wedges.", "uses": ["carrot", "cuke", "scallion", "cilantro", "peanuts"]}
       ],
       "notes": [
-        "The halibut comes frozen. Move it to the fridge Sunday night so it's thawed by dinner.",
-        "A very dry fillet is the key to a golden sear."
+        "Use tamari labeled gluten-free, and check the rice noodles are 100% rice.",
+        "The drier the tofu, the crispier it gets. Press it between towels for 10 minutes if you have time."
       ]
     },
     {
-      "id": "tue",
-      "day": "Tuesday",
-      "kind": "veg",
-      "cuisine": "Italian",
-      "name": "Butternut Squash & Sage Brown Butter Pasta",
-      "blurb": "Roasted squash, nutty brown butter and crispy sage tossed with gluten-free penne.",
-      "prep": 10,
-      "cook": 25,
-      "serves": 2,
+      "id": "tue", "day": "Tuesday", "kind": "fish", "cuisine": "Mediterranean",
+      "name": "Halibut with Tomatoes, Olives & White Beans",
+      "blurb": "Seared halibut finished in a garlicky one-skillet tomato and white bean stew.",
+      "prep": 10, "cook": 20, "serves": 2,
       "ingredients": [
-        {
-          "id": "squash",
-          "qty": "3 cups",
-          "item": "butternut squash",
-          "note": "½-inch cubes"
-        },
-        {
-          "id": "oil",
-          "qty": "1 tbsp",
-          "item": "olive oil"
-        },
-        {
-          "id": "salt",
-          "qty": "¾ tsp",
-          "item": "kosher salt"
-        },
-        {
-          "id": "pasta",
-          "qty": "8 oz",
-          "item": "penne",
-          "note": "gluten-free"
-        },
-        {
-          "id": "butter",
-          "qty": "4 tbsp",
-          "item": "butter"
-        },
-        {
-          "id": "sage",
-          "qty": "12",
-          "item": "fresh sage leaves"
-        },
-        {
-          "id": "garlic",
-          "qty": "2 cloves",
-          "item": "garlic",
-          "note": "minced"
-        },
-        {
-          "id": "parm",
-          "qty": "½ cup",
-          "item": "Parmigiano-Reggiano",
-          "note": "finely grated, plus more to serve"
-        },
-        {
-          "id": "pepper",
-          "qty": "¼ tsp",
-          "item": "black pepper"
-        }
+        {"id": "halibut", "qty": "2", "item": "halibut fillets", "note": "about 6 oz each, thawed"},
+        {"id": "oil", "qty": "3 tbsp", "item": "olive oil", "note": "divided"},
+        {"id": "shallot", "qty": "1", "item": "shallot", "note": "finely chopped"},
+        {"id": "garlic", "qty": "3 cloves", "item": "garlic", "note": "thinly sliced"},
+        {"id": "tomatoes", "qty": "1 pint", "item": "cherry tomatoes", "note": "halved"},
+        {"id": "olives", "qty": "⅓ cup", "item": "Castelvetrano olives", "note": "halved"},
+        {"id": "beans", "qty": "1 can", "item": "cannellini beans", "note": "15 oz, rinsed"},
+        {"id": "broth", "qty": "½ cup", "item": "vegetable broth", "note": "gluten-free"},
+        {"id": "spinach", "qty": "2 handfuls", "item": "baby spinach"},
+        {"id": "lemon", "qty": "1", "item": "lemon", "note": "zest and juice"},
+        {"id": "parsley", "qty": "2 tbsp", "item": "parsley", "note": "chopped"},
+        {"id": "bread", "qty": "4 slices", "item": "gluten-free sourdough", "note": "toasted, for serving"}
       ],
       "steps": [
-        {
-          "text": "Heat the oven to 425°F. Toss the squash with the oil and half the salt on a sheet pan. Roast until tender and browned at the edges.",
-          "uses": [
-            "squash",
-            "oil",
-            "salt"
-          ],
-          "timer": 22
-        },
-        {
-          "text": "Bring a large pot of salted water to a boil. Cook the penne until just tender. Save 1 cup of pasta water, then drain.",
-          "uses": [
-            "pasta"
-          ],
-          "timer": 10
-        },
-        {
-          "text": "While the pasta cooks, melt the butter in a large skillet over medium. Add the sage and cook until crisp and the butter is golden brown and nutty. Lift the sage onto a plate.",
-          "uses": [
-            "butter",
-            "sage"
-          ]
-        },
-        {
-          "text": "Add the garlic to the brown butter and cook 30 seconds. Add the roasted squash and the pasta and toss.",
-          "uses": [
-            "garlic"
-          ]
-        },
-        {
-          "text": "Add the parmesan, pepper, the rest of the salt and a splash of pasta water. Toss until glossy, adding more water if it looks dry.",
-          "uses": [
-            "parm",
-            "pepper",
-            "salt"
-          ]
-        },
-        {
-          "text": "Plate, crumble the crispy sage over the top and finish with more parmesan.",
-          "uses": []
-        }
+        {"text": "Pat the halibut dry and season with salt and pepper. Heat 2 tablespoons of the oil in a large skillet over medium-high.", "uses": ["halibut", "oil"]},
+        {"text": "Sear the halibut without moving it until golden underneath. Flip, cook 1 minute more, then move it to a plate.", "uses": [], "timer": 4},
+        {"text": "Turn the heat to medium. Add the rest of the oil, the shallot and garlic. Cook until soft and fragrant, about 2 minutes.", "uses": ["shallot", "garlic"]},
+        {"text": "Add the tomatoes, olives, beans and broth. Simmer until the tomatoes start to burst and the liquid thickens a little.", "uses": ["tomatoes", "olives", "beans", "broth"], "timer": 6},
+        {"text": "Stir in the spinach and lemon zest until wilted. Nestle the halibut back in, cover, and cook until it flakes easily.", "uses": ["spinach", "lemon"], "timer": 3},
+        {"text": "Squeeze the lemon juice over everything and scatter the parsley. Serve in shallow bowls with toasted bread for the juices.", "uses": ["parsley", "bread"]}
       ],
       "notes": [
-        "Gluten-free pasta goes gummy if overcooked. Start tasting 2 minutes before the box time.",
-        "If your squash is whole, peel, seed and cube it first and allow an extra 10 minutes."
+        "The halibut comes frozen. Move it to the fridge Monday morning so it thaws by dinner.",
+        "Check the broth is labeled gluten-free."
       ]
     },
     {
-      "id": "wed",
-      "day": "Wednesday",
-      "kind": "veg",
-      "cuisine": "German-inspired",
-      "name": "Beyond Brat Sheet Pan with Apples, Onions & Brussels Sprouts",
-      "blurb": "One pan of sizzling brats, sweet apples and crisp sprouts with a mustard-maple glaze.",
-      "prep": 10,
-      "cook": 25,
-      "serves": 2,
+      "id": "wed", "day": "Wednesday", "kind": "veg", "cuisine": "Seasonal American",
+      "name": "Winter Salad with Roasted Delicata & Kale",
+      "blurb": "Caramelized squash, kale, quinoa, pomegranate, pecans and goat cheese in a maple-Dijon dressing.",
+      "prep": 10, "cook": 25, "serves": 2,
       "ingredients": [
-        {
-          "id": "sprouts",
-          "qty": "12 oz",
-          "item": "Brussels sprouts",
-          "note": "halved"
-        },
-        {
-          "id": "onion",
-          "qty": "1",
-          "item": "red onion",
-          "note": "cut in wedges"
-        },
-        {
-          "id": "oil",
-          "qty": "2 tbsp",
-          "item": "olive oil"
-        },
-        {
-          "id": "salt",
-          "qty": "½ tsp",
-          "item": "kosher salt"
-        },
-        {
-          "id": "thyme",
-          "qty": "4 sprigs",
-          "item": "fresh thyme"
-        },
-        {
-          "id": "mustard",
-          "qty": "1 tbsp",
-          "item": "Dijon mustard"
-        },
-        {
-          "id": "maple",
-          "qty": "1 tbsp",
-          "item": "maple syrup"
-        },
-        {
-          "id": "vinegar",
-          "qty": "1 tsp",
-          "item": "apple cider vinegar"
-        },
-        {
-          "id": "apples",
-          "qty": "2",
-          "item": "Honeycrisp apples",
-          "note": "cored, cut in wedges"
-        },
-        {
-          "id": "brats",
-          "qty": "4",
-          "item": "Beyond Brat links"
-        }
+        {"id": "squash", "qty": "2 small", "item": "delicata squash", "note": "halved, seeded, sliced into ½-inch half-moons"},
+        {"id": "oil", "qty": "1 tbsp", "item": "olive oil", "note": "for roasting"},
+        {"id": "quinoa", "qty": "½ cup", "item": "quinoa", "note": "rinsed"},
+        {"id": "qwater", "qty": "1 cup", "item": "water"},
+        {"id": "pecans", "qty": "⅓ cup", "item": "pecans"},
+        {"id": "doil", "qty": "3 tbsp", "item": "olive oil", "note": "for the dressing"},
+        {"id": "vinegar", "qty": "2 tbsp", "item": "apple cider vinegar"},
+        {"id": "dijon", "qty": "1 tsp", "item": "Dijon mustard"},
+        {"id": "maple", "qty": "1 tbsp", "item": "maple syrup"},
+        {"id": "kale", "qty": "1 bunch", "item": "lacinato kale", "note": "stems removed, thinly sliced"},
+        {"id": "apple", "qty": "1", "item": "Honeycrisp apple", "note": "thinly sliced"},
+        {"id": "pom", "qty": "½ cup", "item": "pomegranate arils", "note": "thawed"},
+        {"id": "goat", "qty": "2 oz", "item": "goat cheese", "note": "crumbled"}
       ],
       "steps": [
-        {
-          "text": "Heat the oven to 425°F. Line a sheet pan with parchment.",
-          "uses": []
-        },
-        {
-          "text": "Toss the sprouts and onion on the pan with the oil, salt and thyme. Roast 12 minutes.",
-          "uses": [
-            "sprouts",
-            "onion",
-            "oil",
-            "salt",
-            "thyme"
-          ],
-          "timer": 12
-        },
-        {
-          "text": "While they roast, whisk the mustard, maple and vinegar into a glaze.",
-          "uses": [
-            "mustard",
-            "maple",
-            "vinegar"
-          ]
-        },
-        {
-          "text": "Add the apples and brats to the pan and brush the brats with half the glaze. Roast until the sprouts are browned and the brats sizzle.",
-          "uses": [
-            "apples",
-            "brats"
-          ],
-          "timer": 15
-        },
-        {
-          "text": "Drizzle the rest of the glaze over everything, toss gently and serve.",
-          "uses": []
-        }
+        {"text": "Heat the oven to 425°F. Toss the squash with the oil, salt and pepper on a sheet pan. Roast, flipping once, until browned and tender.", "uses": ["squash", "oil"], "timer": 20},
+        {"text": "Meanwhile, bring the quinoa and water to a boil with a pinch of salt. Cover and simmer on low until the water is absorbed.", "uses": ["quinoa", "qwater"], "timer": 15},
+        {"text": "Toast the pecans in a dry skillet over medium, shaking often, until they smell nutty, 3 to 4 minutes. Chop roughly.", "uses": ["pecans"]},
+        {"text": "Whisk the olive oil, vinegar, Dijon, maple syrup and a pinch of salt in a big salad bowl.", "uses": ["doil", "vinegar", "dijon", "maple"]},
+        {"text": "Add the kale to the bowl and massage it with your hands for 1 to 2 minutes, until it darkens and softens.", "uses": ["kale"]},
+        {"text": "Fluff the quinoa and add it with the squash and apple. Toss well, then top with the pomegranate, pecans and goat cheese.", "uses": ["apple", "pom", "goat"]}
       ],
       "notes": [
-        "Check the Beyond package for a gluten-free label. Most Dijon is gluten-free too, but glance at the jar.",
-        "Cut-side down sprouts get the crispiest edges."
+        "No need to peel delicata. The skin gets tender when roasted.",
+        "Set the frozen pomegranate in a strainer while the squash roasts and it will be thawed in time."
       ]
     },
     {
-      "id": "thu",
-      "day": "Thursday",
-      "kind": "fish",
-      "cuisine": "Japanese-inspired",
-      "name": "Ginger-Sesame Salmon Rice Bowls",
-      "blurb": "Sticky tamari-glazed salmon and bok choy over jasmine rice with quick-pickled cucumber.",
-      "prep": 10,
-      "cook": 20,
-      "serves": 2,
+      "id": "thu", "day": "Thursday", "kind": "fish", "cuisine": "Mexican-inspired",
+      "name": "Citrus-Cumin Salmon with Black Bean-Corn Salsa",
+      "blurb": "Orange-and-cumin crusted salmon with a bright bean salsa, avocado and lime rice.",
+      "prep": 10, "cook": 20, "serves": 2,
       "ingredients": [
-        {
-          "id": "rice",
-          "qty": "1 cup",
-          "item": "jasmine rice",
-          "note": "rinsed"
-        },
-        {
-          "id": "water",
-          "qty": "1¼ cups",
-          "item": "water"
-        },
-        {
-          "id": "cucumber",
-          "qty": "½",
-          "item": "seedless cucumber",
-          "note": "thinly sliced"
-        },
-        {
-          "id": "vinegar",
-          "qty": "2 tbsp",
-          "item": "rice vinegar"
-        },
-        {
-          "id": "salt",
-          "qty": "¼ tsp",
-          "item": "kosher salt"
-        },
-        {
-          "id": "tamari",
-          "qty": "3 tbsp",
-          "item": "tamari",
-          "note": "gluten-free"
-        },
-        {
-          "id": "maple",
-          "qty": "1 tbsp",
-          "item": "maple syrup"
-        },
-        {
-          "id": "ginger",
-          "qty": "1 tbsp",
-          "item": "fresh ginger",
-          "note": "grated"
-        },
-        {
-          "id": "garlic",
-          "qty": "1 clove",
-          "item": "garlic",
-          "note": "grated"
-        },
-        {
-          "id": "sesoil",
-          "qty": "2 tsp",
-          "item": "toasted sesame oil"
-        },
-        {
-          "id": "salmon",
-          "qty": "2",
-          "item": "salmon portions",
-          "note": "6 oz each, skinless"
-        },
-        {
-          "id": "oil",
-          "qty": "1 tbsp",
-          "item": "olive oil"
-        },
-        {
-          "id": "bokchoy",
-          "qty": "8 oz",
-          "item": "baby bok choy",
-          "note": "halved"
-        },
-        {
-          "id": "scallion",
-          "qty": "2",
-          "item": "scallions",
-          "note": "sliced"
-        },
-        {
-          "id": "sesame",
-          "qty": "1 tsp",
-          "item": "sesame seeds"
-        }
+        {"id": "rice", "qty": "¾ cup", "item": "jasmine rice", "note": "rinsed"},
+        {"id": "rwater", "qty": "1¼ cups", "item": "water"},
+        {"id": "cumin", "qty": "1 tsp", "item": "ground cumin"},
+        {"id": "paprika", "qty": "½ tsp", "item": "smoked paprika", "note": "sweet, not hot"},
+        {"id": "gpowder", "qty": "½ tsp", "item": "garlic powder"},
+        {"id": "orange", "qty": "1", "item": "orange", "note": "zest and juice"},
+        {"id": "salmon", "qty": "2", "item": "salmon fillets", "note": "about 6 oz each"},
+        {"id": "oil", "qty": "1 tbsp", "item": "olive oil"},
+        {"id": "beans", "qty": "1 can", "item": "black beans", "note": "15 oz, rinsed"},
+        {"id": "corn", "qty": "1 cup", "item": "frozen corn", "note": "thawed"},
+        {"id": "tomatoes", "qty": "1 cup", "item": "cherry tomatoes", "note": "quartered"},
+        {"id": "onion", "qty": "¼", "item": "red onion", "note": "finely diced"},
+        {"id": "cilantro", "qty": "¼ cup", "item": "cilantro", "note": "chopped, divided"},
+        {"id": "lime", "qty": "2", "item": "limes"},
+        {"id": "avocado", "qty": "1", "item": "ripe avocado", "note": "sliced"}
       ],
       "steps": [
-        {
-          "text": "Put the rice and water in a small pot and bring to a boil. Cover, turn the heat to low and cook 15 minutes, then rest off the heat.",
-          "uses": [
-            "rice",
-            "water"
-          ],
-          "timer": 15
-        },
-        {
-          "text": "Toss the cucumber with the vinegar and salt and set aside to pickle.",
-          "uses": [
-            "cucumber",
-            "vinegar",
-            "salt"
-          ]
-        },
-        {
-          "text": "Whisk the tamari, maple, ginger, garlic and sesame oil into a glaze.",
-          "uses": [
-            "tamari",
-            "maple",
-            "ginger",
-            "garlic",
-            "sesoil"
-          ]
-        },
-        {
-          "text": "Heat the oil in a nonstick skillet over medium-high. Pat the salmon dry and cook until golden underneath, about 4 minutes. Flip it.",
-          "uses": [
-            "salmon",
-            "oil"
-          ],
-          "timer": 4
-        },
-        {
-          "text": "Add the bok choy around the salmon and pour in the glaze. Simmer until the salmon flakes and the glaze turns sticky.",
-          "uses": [
-            "bokchoy"
-          ],
-          "timer": 3
-        },
-        {
-          "text": "Spoon the rice into bowls. Top with the salmon, bok choy and drained cucumbers, then finish with scallions and sesame seeds.",
-          "uses": [
-            "scallion",
-            "sesame"
-          ]
-        }
+        {"text": "Combine the rice, water and a pinch of salt in a small pot. Bring to a boil, cover, and simmer on low until tender. Rest it off the heat.", "uses": ["rice", "rwater"], "timer": 15},
+        {"text": "Mix the cumin, paprika, garlic powder, orange zest and ½ teaspoon salt. Rub it over the flesh side of the salmon.", "uses": ["cumin", "paprika", "gpowder", "orange", "salmon"]},
+        {"text": "Heat the oil in a skillet over medium-high. Cook the salmon flesh side down until crusty, about 4 minutes. Flip and cook until just opaque, 3 to 4 minutes.", "uses": ["oil"]},
+        {"text": "Pour the orange juice into the pan around the salmon. Let it bubble for 30 seconds and spoon it over the fish.", "uses": []},
+        {"text": "Toss the beans, corn, tomatoes, onion, half the cilantro, juice of 1 lime and a pinch of salt.", "uses": ["beans", "corn", "tomatoes", "onion", "cilantro", "lime"]},
+        {"text": "Fluff the rice with the rest of the cilantro and a squeeze of lime. Plate with the salmon, salsa and sliced avocado.", "uses": ["avocado"]}
       ],
       "notes": [
-        "Use gluten-free tamari. Regular soy sauce contains wheat.",
-        "The glaze can scorch fast. Lower the heat if it bubbles hard."
+        "Smoked paprika adds smokiness, not heat. Skip it if you prefer.",
+        "If the avocado is still firm on delivery, leave it on the counter. It should be ripe by Thursday."
       ]
     },
     {
-      "id": "fri",
-      "day": "Friday",
-      "kind": "veg",
-      "cuisine": "American comfort",
-      "name": "Mushroom & Lentil Shepherd's Pie",
-      "blurb": "A savory mushroom and lentil filling under a buttery mashed potato top.",
-      "prep": 15,
-      "cook": 40,
-      "serves": 2,
+      "id": "fri", "day": "Friday", "kind": "veg", "cuisine": "Italian",
+      "name": "Crispy Gnocchi with Cherry Tomatoes, Spinach & Mozzarella",
+      "blurb": "Skillet-crisped gnocchi tossed with blistered tomatoes, spinach and melty mozzarella.",
+      "prep": 5, "cook": 20, "serves": 2,
       "ingredients": [
-        {
-          "id": "potatoes",
-          "qty": "1½ lb",
-          "item": "gold potatoes",
-          "note": "peeled, 1-inch chunks"
-        },
-        {
-          "id": "oil",
-          "qty": "1 tbsp",
-          "item": "olive oil"
-        },
-        {
-          "id": "onion",
-          "qty": "1",
-          "item": "sweet onion",
-          "note": "diced"
-        },
-        {
-          "id": "carrots",
-          "qty": "2",
-          "item": "carrots",
-          "note": "diced"
-        },
-        {
-          "id": "mushrooms",
-          "qty": "10 oz",
-          "item": "baby bella mushrooms",
-          "note": "chopped"
-        },
-        {
-          "id": "garlic",
-          "qty": "2 cloves",
-          "item": "garlic",
-          "note": "minced"
-        },
-        {
-          "id": "thyme",
-          "qty": "1 tsp",
-          "item": "fresh thyme leaves"
-        },
-        {
-          "id": "paste",
-          "qty": "1 tbsp",
-          "item": "tomato paste"
-        },
-        {
-          "id": "lentils",
-          "qty": "1 can",
-          "item": "lentils",
-          "note": "15.5 oz, drained and rinsed"
-        },
-        {
-          "id": "broth",
-          "qty": "¾ cup",
-          "item": "vegetable broth",
-          "note": "gluten-free"
-        },
-        {
-          "id": "tamari",
-          "qty": "1 tbsp",
-          "item": "tamari",
-          "note": "gluten-free"
-        },
-        {
-          "id": "peas",
-          "qty": "¾ cup",
-          "item": "frozen peas"
-        },
-        {
-          "id": "salt",
-          "qty": "1 tsp",
-          "item": "kosher salt"
-        },
-        {
-          "id": "pepper",
-          "qty": "¼ tsp",
-          "item": "black pepper"
-        },
-        {
-          "id": "butter",
-          "qty": "2 tbsp",
-          "item": "butter"
-        },
-        {
-          "id": "milk",
-          "qty": "⅓ cup",
-          "item": "whole milk",
-          "note": "warmed"
-        }
+        {"id": "gnocchi", "qty": "1 package", "item": "gluten-free potato gnocchi", "note": "about 17 oz"},
+        {"id": "oil", "qty": "2 tbsp", "item": "olive oil", "note": "divided"},
+        {"id": "garlic", "qty": "2 cloves", "item": "garlic", "note": "thinly sliced"},
+        {"id": "tomatoes", "qty": "1 pint", "item": "cherry tomatoes"},
+        {"id": "spinach", "qty": "3 cups", "item": "baby spinach"},
+        {"id": "mozz", "qty": "4 oz", "item": "fresh mozzarella pearls"},
+        {"id": "parm", "qty": "¼ cup", "item": "Parmigiano Reggiano", "note": "finely grated"},
+        {"id": "basil", "qty": "1 handful", "item": "fresh basil leaves"}
       ],
       "steps": [
-        {
-          "text": "Heat the oven to 400°F. Cover the potatoes with cold salted water and boil until fork-tender.",
-          "uses": [
-            "potatoes"
-          ],
-          "timer": 15
-        },
-        {
-          "text": "Meanwhile, heat the oil in an oven-safe skillet over medium. Cook the onion and carrots until soft.",
-          "uses": [
-            "oil",
-            "onion",
-            "carrots"
-          ],
-          "timer": 6
-        },
-        {
-          "text": "Add the mushrooms and cook until browned and their liquid is gone. Stir in the garlic, thyme and tomato paste for 1 minute.",
-          "uses": [
-            "mushrooms",
-            "garlic",
-            "thyme",
-            "paste"
-          ],
-          "timer": 8
-        },
-        {
-          "text": "Add the lentils, broth and tamari and simmer until thick, about 5 minutes. Stir in the peas, half the salt and the pepper.",
-          "uses": [
-            "lentils",
-            "broth",
-            "tamari",
-            "peas",
-            "salt",
-            "pepper"
-          ],
-          "timer": 5
-        },
-        {
-          "text": "Drain the potatoes and mash with the butter, milk and the rest of the salt until smooth.",
-          "uses": [
-            "butter",
-            "milk",
-            "salt"
-          ]
-        },
-        {
-          "text": "Spread the mash over the filling and rough up the top with a fork. Bake until the edges bubble and the top turns golden. Rest 5 minutes.",
-          "uses": [],
-          "timer": 20
-        }
+        {"text": "Heat 1 tablespoon of the oil in a large nonstick skillet over medium-high. Spread the gnocchi in one layer and leave them until golden underneath.", "uses": ["gnocchi", "oil"], "timer": 5},
+        {"text": "Toss and keep cooking until crisp all over, about 4 minutes more. Move them to a plate.", "uses": []},
+        {"text": "Add the rest of the oil, the garlic, tomatoes and a pinch of salt. Cook until the tomatoes blister and start to burst.", "uses": ["garlic", "tomatoes"], "timer": 5},
+        {"text": "Stir in the spinach until it wilts. Return the gnocchi to the pan and toss everything together.", "uses": ["spinach"]},
+        {"text": "Scatter the mozzarella and Parmesan over the top. Cover for 1 to 2 minutes, until the cheese melts.", "uses": ["mozz", "parm"]},
+        {"text": "Tear the basil over the top, add plenty of black pepper, and serve straight from the pan.", "uses": ["basil"]}
       ],
       "notes": [
-        "No oven-safe skillet? Spoon the filling into an 8-inch baking dish before topping.",
-        "Check the broth label for gluten-free. Some bouillon contains wheat."
+        "Some gluten-free gnocchi say to boil first. If yours does, boil, drain well, pat dry, then crisp.",
+        "Parmigiano Reggiano is naturally gluten-free."
       ]
     }
   ]

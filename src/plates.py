@@ -245,7 +245,187 @@ def shepherds_pie():
     return canvas(p, seed=6)
 
 
+def cherry_half(x, y, a, r=13):
+    return (f'<g {rot(x,y,a)}><circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#D8392B" stroke="#A82519"/>'
+            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r-4}" fill="#EE6B4D"/>'
+            f'<circle cx="{x-3:.0f}" cy="{y-2:.0f}" r="2" fill="#F7D36A"/><circle cx="{x+3:.0f}" cy="{y+3:.0f}" r="2" fill="#F7D36A"/></g>')
+
+
+def cherry_whole(x, y, r=13):
+    return (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#D8392B" stroke="#A82519"/>'
+            f'<ellipse cx="{x-4:.0f}" cy="{y-5:.0f}" rx="4" ry="2.5" fill="#F59A86"/>'
+            f'<path d="M{x-7:.0f} {y+2:.0f} q7 6 14 0" fill="none" stroke="#3A2A1A" stroke-width="1.5" opacity=".5"/>')
+
+
+def olive(x, y, a):
+    return (f'<g {rot(x,y,a)}><ellipse cx="{x:.0f}" cy="{y:.0f}" rx="10" ry="7" fill="#8FA34A" stroke="#6B7E2E"/>'
+            f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="3.5" ry="2.5" fill="#C8D48A"/></g>')
+
+
+def white_bean(x, y, a, fill="#F3EBD9", edge="#D6C8A8"):
+    return f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="9" ry="5.5" fill="{fill}" stroke="{edge}" {rot(x,y,a)}/>'
+
+
+def black_bean(x, y, a):
+    return (f'<g {rot(x,y,a)}><ellipse cx="{x:.0f}" cy="{y:.0f}" rx="6.5" ry="4" fill="#2A2228" stroke="#141014"/>'
+            f'<line x1="{x-3:.0f}" y1="{y-1:.0f}" x2="{x+3:.0f}" y2="{y-1:.0f}" stroke="#F2EEE8" stroke-width="1"/></g>')
+
+
+def corn(x, y):
+    return f'<rect x="{x-3.5:.0f}" y="{y-3.5:.0f}" width="7" height="7" rx="2" fill="#F4C842" stroke="#D2A21E" stroke-width=".8"/>'
+
+
+def tofu(x, y, a, s=24):
+    return cube(x, y, a, fill="#E3B467", edge="#B9873A", hi="#F3D79C", s=s)
+
+
+def noodles(rng, cx, cy, rx, ry, n=26, color="#F4EEDD", edge="#DCD2B8"):
+    out = []
+    for _ in range(n):
+        x, y = cx + rng.uniform(-rx, rx), cy + rng.uniform(-ry, ry)
+        if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 > 1:
+            continue
+        a, L = rng.uniform(0, 180), rng.uniform(50, 90)
+        d = f'M{x-L/2:.0f} {y:.0f} q{L/4:.0f} -10 {L/2:.0f} 0 t{L/2:.0f} 0'
+        out.append(f'<path {rot(x,y,a)} d="{d}" fill="none" stroke="{edge}" stroke-width="7" stroke-linecap="round"/>'
+                   f'<path {rot(x,y,a)} d="{d}" fill="none" stroke="{color}" stroke-width="5" stroke-linecap="round"/>')
+    return "".join(out)
+
+
+def edamame(x, y, a):
+    return f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="7" ry="5" fill="#7DB04A" stroke="#5A8A32" {rot(x,y,a)}/>'
+
+
+def carrot_stick(x, y, a, L=34):
+    return f'<rect x="{x-L/2:.0f}" y="{y-2.5:.0f}" width="{L}" height="5" rx="2" fill="#F08A2C" stroke="#C9661A" stroke-width=".8" {rot(x,y,a)}/>'
+
+
+def crescent(x, y, a, r=22, flesh="#F2A23A", skin="#E9D27A", stripe="#5E8A35"):
+    """Roasted delicata half-moon."""
+    return (f'<g {rot(x,y,a)}><path d="M{x-r:.0f} {y:.0f} A{r} {r} 0 0 0 {x+r:.0f} {y:.0f} L{x+r-8:.0f} {y:.0f} A{r-8} {r-8} 0 0 1 {x-r+8:.0f} {y:.0f}Z" fill="{flesh}" stroke="#B9661C"/>'
+            f'<path d="M{x-r:.0f} {y:.0f} A{r} {r} 0 0 0 {x+r:.0f} {y:.0f}" fill="none" stroke="{skin}" stroke-width="3"/>'
+            f'<path d="M{x-r*0.5:.0f} {y+r*0.86:.0f} l2 -3 M{x+r*0.5:.0f} {y+r*0.86:.0f} l-2 -3" stroke="{stripe}" stroke-width="2"/>'
+            f'<path d="M{x-r+10:.0f} {y+4:.0f} A{r-10} {r-10} 0 0 0 {x+r-10:.0f} {y+4:.0f}" fill="none" stroke="#8A4A14" stroke-width="2" opacity=".45"/></g>')
+
+
+def kale(x, y, a, length=54):
+    h = length / 2
+    edge = "".join(f'<circle cx="{x-h+6+i*8:.0f}" cy="{y-length*0.16:.0f}" r="4" fill="#2F5A33"/>' for i in range(int(length // 8)))
+    return (f'<g {rot(x,y,a)}>{edge}<path d="M{x-h:.0f} {y:.0f} Q{x:.0f} {y-length*0.38:.0f} {x+h:.0f} {y:.0f} Q{x:.0f} {y+length*0.32:.0f} {x-h:.0f} {y:.0f}Z" fill="#2F5A33" stroke="#1F3F24"/>'
+            f'<line x1="{x-h+3:.0f}" y1="{y:.0f}" x2="{x+h-3:.0f}" y2="{y:.0f}" stroke="#6E9A5E" stroke-width="1.5"/></g>')
+
+
+def pom_seed(x, y):
+    return f'<circle cx="{x:.0f}" cy="{y:.0f}" r="4" fill="#B5172F" stroke="#7E0E20"/><circle cx="{x-1:.0f}" cy="{y-1:.0f}" r="1.3" fill="#F28A9A"/>'
+
+
+def pecan(x, y, a):
+    return (f'<g {rot(x,y,a)}><ellipse cx="{x:.0f}" cy="{y:.0f}" rx="12" ry="7" fill="#8A4F24" stroke="#5E3215"/>'
+            f'<path d="M{x-9:.0f} {y:.0f} q3 -4 6 0 t6 0 t6 0" fill="none" stroke="#5E3215" stroke-width="1.4"/></g>')
+
+
+def crumble(x, y, a, r=7, fill="#FBF8F0", edge="#E2DCCB"):
+    return f'<path {rot(x,y,a)} d="M{x-r:.0f} {y:.0f} l{r*0.6:.0f} {-r:.0f} l{r:.0f} {r*0.3:.0f} l{r*0.5:.0f} {r*0.9:.0f} l{-r:.0f} {r*0.6:.0f}z" fill="{fill}" stroke="{edge}"/>'
+
+
+def apple_slice(x, y, a):
+    return (f'<g {rot(x,y,a)}><path d="M{x-20:.0f} {y:.0f} Q{x:.0f} {y-14:.0f} {x+20:.0f} {y:.0f}Z" fill="#C0352E"/>'
+            f'<path d="M{x-17:.0f} {y-1:.0f} Q{x:.0f} {y-10:.0f} {x+17:.0f} {y-1:.0f}Z" fill="#F6E7B8"/></g>')
+
+
+def avocado_slice(x, y, a):
+    return (f'<g {rot(x,y,a)}><path d="M{x-26:.0f} {y:.0f} Q{x:.0f} {y-20:.0f} {x+26:.0f} {y:.0f} Q{x:.0f} {y+8:.0f} {x-26:.0f} {y:.0f}Z" fill="#D7E58C" stroke="#4F6B2A"/>'
+            f'<path d="M{x-26:.0f} {y:.0f} Q{x:.0f} {y+8:.0f} {x+26:.0f} {y:.0f}" fill="none" stroke="#3D5A24" stroke-width="3"/></g>')
+
+
+def gnocco(x, y, a):
+    ridges = "".join(f'<line x1="{x-6+i*6:.0f}" y1="{y-6:.0f}" x2="{x-6+i*6:.0f}" y2="{y+6:.0f}" stroke="#C48A3A" stroke-width="1.2"/>' for i in range(3))
+    return (f'<g {rot(x,y,a)}><ellipse cx="{x:.0f}" cy="{y:.0f}" rx="15" ry="10" fill="#E3B262" stroke="#B57E2E"/>'
+            f'<ellipse cx="{x-3:.0f}" cy="{y-2:.0f}" rx="9" ry="5" fill="#F0CF8C"/>{ridges}</g>')
+
+
+def mozz_pearl(x, y, r=9):
+    return (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#FFFDF6" stroke="#E6E0CF"/>'
+            f'<ellipse cx="{x+2:.0f}" cy="{y+2:.0f}" rx="{r*0.7:.0f}" ry="{r*0.5:.0f}" fill="#F7EBC8" opacity=".7"/>')
+
+
+def tofu_noodle_bowl():
+    rng = random.Random(7)
+    p = [bowl(rim="#3F5A6B"), noodles(rng, 188, 190, 104, 104, 34)]
+    p.append(pool(188, 190, 80, 76, "#C9925A", .28))
+    p += [tofu(x, y, rng.uniform(0, 60)) for x, y in [(160, 132), (188, 120), (214, 134), (174, 158), (204, 160), (150, 160), (230, 156)]]
+    p += [carrot_stick(x, y, rng.uniform(-50, 50)) for x, y in [(124, 200), (118, 222), (136, 238), (112, 186), (140, 214)]]
+    p += [cucumber(x, y) for x, y in [(240, 210), (262, 230), (242, 238), (264, 200)]]
+    p += [edamame(x, y, rng.uniform(0, 180)) for x, y in scatter(rng, 9, 190, 248, 40, 22, 14)]
+    p += [scallion(x, y) for x, y in scatter(rng, 7, 190, 142, 54, 28, 12)]
+    p.append(flecks(rng, 14, 190, 146, 56, 30, "#C07A3E", 2.4))
+    p += [leaf(x, y, rng.uniform(0, 180), 18, "#4E9A3A", "#357028") for x, y in [(206, 106), (150, 186), (226, 182)]]
+    p.append(lemon_wedge(250, 120, 35).replace("#F2D23A", "#7FB241").replace("#FBEA8A", "#CDE68A").replace("#C9A71C", "#5E8A2A"))
+    return canvas(p, seed=7)
+
+
+def halibut_tomato_beans():
+    rng = random.Random(8)
+    p = [skillet()]
+    p.append(pool(180, 196, 118, 118, "#C2492E", .85))
+    p += [white_bean(x, y, rng.uniform(0, 180)) for x, y in scatter(rng, 26, 180, 196, 108, 108, 16)]
+    p += [kale(x, y, rng.uniform(0, 180), 30).replace("#2F5A33", "#3D7A35") for x, y in scatter(rng, 6, 180, 210, 96, 90, 40)]
+    p += [cherry_half(x, y, rng.uniform(0, 180), 11) for x, y in scatter(rng, 11, 180, 200, 104, 104, 28)]
+    p += [olive(x, y, rng.uniform(0, 180)) for x, y in scatter(rng, 7, 180, 200, 100, 100, 30)]
+    p.append(fillet(186, 178, -14, w=112, h=64))
+    p.append(flecks(rng, 16, 186, 178, 48, 22, "#3E7A2C", 2))
+    p.append(lemon_wedge(110, 262, -25))
+    return canvas(p, seed=8)
+
+
+def winter_salad():
+    rng = random.Random(9)
+    p = [plate(), pool(188, 192, 112, 106, "#B8C7A0", .5)]
+    p += [kale(x, y, rng.uniform(0, 180), rng.uniform(44, 60)) for x, y in scatter(rng, 18, 188, 192, 104, 98, 26)]
+    p.append(flecks(rng, 50, 188, 192, 96, 90, "#E9DFC4", 2.2))
+    p.append(flecks(rng, 18, 188, 192, 90, 86, "#9C3B2E", 2))
+    p += [crescent(x, y, rng.uniform(0, 360)) for x, y in [(150, 150), (220, 140), (250, 200), (140, 220), (200, 236), (180, 180)]]
+    p += [apple_slice(x, y, rng.uniform(0, 180)) for x, y in [(116, 182), (262, 160), (232, 262)]]
+    p += [pecan(x, y, rng.uniform(0, 180)) for x, y in [(196, 140), (124, 250), (270, 232), (168, 260), (230, 176)]]
+    p += [crumble(x, y, rng.uniform(0, 90), rng.uniform(6, 9)) for x, y in scatter(rng, 12, 190, 192, 92, 86, 24)]
+    p += [pom_seed(x, y) for x, y in scatter(rng, 22, 190, 192, 96, 90, 14)]
+    return canvas(p, seed=9)
+
+
+def salmon_bean_salsa():
+    rng = random.Random(10)
+    p = [plate(), rice(rng, 128, 196, 46, 70, 120)]
+    p.append(flecks(rng, 10, 128, 196, 40, 62, "#4E9A3A", 1.8))
+    p.append(fillet(222, 140, -10, w=110, h=60, top="#EE9466", sear="#B0592A", edge="#8A4119", flakes="#F6B994"))
+    p.append(flecks(rng, 20, 222, 140, 48, 22, "#9A4A20", 1.8))
+    salsa = scatter(rng, 40, 222, 230, 58, 34, 9)
+    for i, (x, y) in enumerate(salsa):
+        p.append(black_bean(x, y, rng.uniform(0, 180)) if i % 3 == 0 else corn(x, y) if i % 3 == 1 else
+                 f'<rect x="{x-4:.0f}" y="{y-4:.0f}" width="8" height="8" rx="2" fill="#D8392B" {rot(x,y,rng.uniform(0,90))}/>')
+    p += [avocado_slice(x, y, a) for x, y, a in [(150, 272, 10), (166, 288, 14), (182, 300, 18)]]
+    p += [leaf(x, y, rng.uniform(0, 180), 16, "#4E9A3A", "#357028") for x, y in [(212, 220), (240, 240), (196, 244)]]
+    p.append(lemon_wedge(272, 88, 200).replace("#F2D23A", "#7FB241").replace("#FBEA8A", "#CDE68A").replace("#C9A71C", "#5E8A2A"))
+    return canvas(p, seed=10)
+
+
+def crispy_gnocchi():
+    rng = random.Random(11)
+    p = [skillet()]
+    p += [kale(x, y, rng.uniform(0, 180), 34).replace("#2F5A33", "#3D7A35") for x, y in scatter(rng, 9, 180, 196, 104, 104, 34)]
+    p += [gnocco(x, y, rng.uniform(0, 180)) for x, y in scatter(rng, 20, 180, 196, 104, 104, 30)]
+    p += [cherry_whole(x, y, 12) for x, y in scatter(rng, 8, 180, 196, 100, 100, 34)]
+    p += [mozz_pearl(x, y) for x, y in scatter(rng, 9, 180, 196, 96, 96, 30)]
+    p += [leaf(x, y, rng.uniform(0, 180), 26, "#4E9A3A", "#357028") for x, y in scatter(rng, 5, 180, 196, 80, 80, 40)]
+    p.append(flecks(rng, 24, 180, 196, 100, 100, "#F6EDCB", 1.6))
+    return canvas(p, seed=11)
+
+
 DISHES = {
+    "crispy-peanut-lime-tofu-noodle-bowls": tofu_noodle_bowl,
+    "halibut-with-tomatoes-olives-white-beans": halibut_tomato_beans,
+    "winter-salad-with-roasted-delicata-kale": winter_salad,
+    "citrus-cumin-salmon-with-black-bean-corn-salsa": salmon_bean_salsa,
+    "crispy-gnocchi-with-cherry-tomatoes-spinach-mozzarella": crispy_gnocchi,
     "halibut-with-lemon-caper-butter-crispy-potatoes": halibut,
     "butternut-squash-sage-brown-butter-pasta": butternut_pasta,
     "beyond-brat-sheet-pan-with-apples-onions-brussels-sprouts": beyond_brat_sheet_pan,
