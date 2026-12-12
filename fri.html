@@ -124,6 +124,7 @@ h1,h2,h3{font-family:var(--display); text-wrap:balance; margin:0; line-height:1.
 .chip{font-size:.8rem; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap}
 .chip.fish{background:var(--fish-soft); color:var(--fish)}
 .chip.veg{background:var(--accent-soft); color:var(--accent)}
+.chip.chicken{background:var(--timer-soft); color:var(--timer)}
 .foot{margin-top:22px; color:var(--muted); font-size:.9rem}
 
 /* Recipe */
@@ -922,6 +923,118 @@ body.cooking .step-text{font-size:clamp(1.5rem, 3vw + .8rem, 2.6rem); line-heigh
         "Parmigiano Reggiano is naturally gluten-free."
       ],
       "image": "img/plates/crispy-gnocchi-with-cherry-tomatoes-spinach-mozzarella.svg"
+    },
+    {
+      "id": "chicken",
+      "day": "Lunch prep",
+      "kind": "chicken",
+      "course": "Lunch",
+      "glutenFree": false,
+      "cuisine": "American",
+      "name": "Mayo-Parmesan Baked Chicken",
+      "blurb": "Juicy chicken breasts under a garlicky Parmesan crust. Makes 3 lunches.",
+      "prep": 10,
+      "cook": 22,
+      "serves": 3,
+      "ingredients": [
+        {
+          "id": "chicken",
+          "qty": "3",
+          "item": "boneless skinless chicken breasts",
+          "note": "about 1½ lb"
+        },
+        {
+          "id": "salt",
+          "qty": "scant ½ tsp",
+          "item": "kosher salt"
+        },
+        {
+          "id": "pepper",
+          "qty": "¼ tsp",
+          "item": "black pepper"
+        },
+        {
+          "id": "mayo",
+          "qty": "6 tbsp",
+          "item": "mayonnaise"
+        },
+        {
+          "id": "parm",
+          "qty": "6 tbsp",
+          "item": "grated Parmesan"
+        },
+        {
+          "id": "garlic",
+          "qty": "¾ tsp",
+          "item": "garlic powder"
+        },
+        {
+          "id": "italian",
+          "qty": "¾ tsp",
+          "item": "Italian seasoning"
+        },
+        {
+          "id": "panko",
+          "qty": "3 tbsp",
+          "item": "panko breadcrumbs",
+          "note": "optional, for crunch"
+        },
+        {
+          "id": "paprika",
+          "qty": "¼ tsp",
+          "item": "paprika",
+          "note": "optional, for color"
+        }
+      ],
+      "steps": [
+        {
+          "text": "Heat the oven to 425°F. Line a sheet pan with foil or parchment.",
+          "uses": []
+        },
+        {
+          "text": "Pound the chicken to an even ¾ inch, or slice thick breasts in half sideways. Pat dry, season both sides, and space them out on the pan.",
+          "uses": [
+            "chicken",
+            "salt",
+            "pepper"
+          ]
+        },
+        {
+          "text": "Stir the mayo, Parmesan, garlic powder and Italian seasoning together until smooth.",
+          "uses": [
+            "mayo",
+            "parm",
+            "garlic",
+            "italian"
+          ]
+        },
+        {
+          "text": "Spread the mixture over the tops and sides of the chicken. Sprinkle with the panko and paprika, pressing lightly so they stick.",
+          "uses": [
+            "panko",
+            "paprika"
+          ]
+        },
+        {
+          "text": "Bake until golden and the thickest part reads 160°F on an instant-read thermometer, 18 to 22 minutes.",
+          "uses": [],
+          "timer": 20
+        },
+        {
+          "text": "For a crispier top, broil for 1 to 2 minutes. Watch closely, because it burns fast.",
+          "uses": []
+        },
+        {
+          "text": "Rest the chicken before slicing. It will climb to 165°F and stay juicy.",
+          "uses": [],
+          "timer": 5
+        }
+      ],
+      "notes": [
+        "Mayo and Parmesan are both salty, so taste before adding more salt.",
+        "To keep the crust crisp, reheat at 350°F in the oven or air fryer for 5 to 8 minutes."
+      ],
+      "image": "img/plates/mayo-parmesan-baked-chicken.svg"
     }
   ]
 }
@@ -952,7 +1065,7 @@ body.cooking .step-text{font-size:clamp(1.5rem, 3vw + .8rem, 2.6rem); line-heigh
     shrink:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
   };
 
-  function kindChip(m){ return m.kind === 'fish' ? '<span class="chip fish">Fish</span>' : '<span class="chip veg">Vegetarian</span>'; }
+  function kindChip(m){ return m.kind === 'fish' ? '<span class="chip fish">Fish</span>' : m.kind === 'chicken' ? '<span class="chip chicken">Chicken</span>' : '<span class="chip veg">Vegetarian</span>'; }
   function total(m){ return (m.prep || 0) + (m.cook || 0); }
 
   function renderWeek(){
@@ -970,7 +1083,7 @@ body.cooking .step-text{font-size:clamp(1.5rem, 3vw + .8rem, 2.6rem); line-heigh
       '<header class="masthead enter"><div><div class="eyebrow">' + esc(PLAN.weekLabel) + '</div><h1>This week’s dinners</h1></div>' +
       (PLAN.sample ? '<span class="sample">Sample plan for testing</span>' : '') + '</header>' +
       '<section class="week">' + cards + '</section>' +
-      '<p class="foot">Tap a dinner to see ingredients and start cooking. Everything is gluten-free and serves 2.</p>';
+      '<p class="foot">Tap a dinner to see ingredients and start cooking. Dinners are gluten-free and serve 2.</p>';
   }
 
   function renderRecipe(m){
@@ -1012,7 +1125,7 @@ body.cooking .step-text{font-size:clamp(1.5rem, 3vw + .8rem, 2.6rem); line-heigh
 
     if (i >= n) {
       app.innerHTML = '<div class="cook">' + top +
-        '<section class="done enter"><div class="eyebrow">' + esc(m.day) + '</div><h1>Dinner’s ready.</h1>' +
+        '<section class="done enter"><div class="eyebrow">' + esc(m.day) + '</div><h1>' + (m.course ? esc(m.course) + ' is ready.' : 'Dinner’s ready.') + '</h1>' +
         '<p>Enjoy. Leftovers keep 2 to 3 days in the fridge.</p>' +
         '<div class="actions"><button class="back" data-go="week">' + ICON.left + 'This week</button><button class="back" data-restart="' + esc(m.id) + '">Start over</button></div></section>' +
         '<div></div></div>';
@@ -1067,8 +1180,8 @@ body.cooking .step-text{font-size:clamp(1.5rem, 3vw + .8rem, 2.6rem); line-heigh
     if (!m) return;
     var ld = {
       '@context':'https://schema.org', '@type':'Recipe',
-      name:m.name, description:m.blurb, recipeCategory:'Dinner', recipeCuisine:m.cuisine,
-      suitableForDiet:'https://schema.org/GlutenFreeDiet', keywords:'gluten-free, weeknight dinner',
+      name:m.name, description:m.blurb, recipeCategory:m.course || 'Dinner', recipeCuisine:m.cuisine,
+      keywords:m.glutenFree === false ? (m.course || 'dinner').toLowerCase() : 'gluten-free, weeknight dinner',
       prepTime:iso(m.prep), cookTime:iso(m.cook), totalTime:iso(total(m)),
       recipeYield:String(m.serves) + ' servings',
       recipeIngredient:m.ingredients.map(function(g){ return g.qty + ' ' + g.item + (g.note ? ', ' + g.note : ''); }),
@@ -1078,6 +1191,7 @@ body.cooking .step-text{font-size:clamp(1.5rem, 3vw + .8rem, 2.6rem); line-heigh
         return { '@type':'HowToStep', position:j + 1, text:t };
       })
     };
+    if (m.glutenFree !== false) ld.suitableForDiet = 'https://schema.org/GlutenFreeDiet';
     var el = document.createElement('script');
     el.type = 'application/ld+json'; el.id = 'recipe-ld';
     el.textContent = JSON.stringify(ld);

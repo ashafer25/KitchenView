@@ -90,9 +90,10 @@ def ld(m):
     return {
         "@context": "https://schema.org", "@type": "Recipe",
         "name": m["name"], "description": m["blurb"],
-        "recipeCategory": "Dinner", "recipeCuisine": m["cuisine"],
-        "suitableForDiet": "https://schema.org/GlutenFreeDiet",
-        "keywords": "gluten-free, weeknight dinner",
+        "recipeCategory": m.get("course", "Dinner"), "recipeCuisine": m["cuisine"],
+        **({"suitableForDiet": "https://schema.org/GlutenFreeDiet",
+            "keywords": "gluten-free, weeknight dinner"} if m.get("glutenFree", True)
+           else {"keywords": m.get("course", "dinner").lower()}),
         "prepTime": f"PT{m['prep']}M", "cookTime": f"PT{m['cook']}M",
         "totalTime": f"PT{m['prep'] + m['cook']}M",
         "recipeYield": f"{m['serves']} servings",

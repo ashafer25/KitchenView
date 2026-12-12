@@ -420,6 +420,32 @@ def crispy_gnocchi():
     return canvas(p, seed=11)
 
 
+def chicken_breast(x, y, a, s=1.0, seed=0):
+    """Baked chicken breast with a golden Parmesan crust."""
+    rng = random.Random(seed)
+    shape = "M-62 2 C-62 -36 8 -50 56 -20 C74 -8 70 26 34 36 C-6 46 -62 38 -62 2Z"
+    spots = ""
+    for _ in range(9):
+        sx, sy = rng.uniform(-38, 40), rng.uniform(-16, 20)
+        spots += f'<ellipse cx="{sx:.0f}" cy="{sy:.0f}" rx="{rng.uniform(5,10):.0f}" ry="{rng.uniform(3,6):.0f}" fill="#C4863A" opacity=".7" {rot(sx, sy, rng.uniform(0,180))}/>'
+
+    crumbs = "".join(f'<circle cx="{rng.uniform(-46,50):.0f}" cy="{rng.uniform(-24,28):.0f}" r="{rng.choice([1.6,2,2.4])}" fill="#F7E7B8"/>' for _ in range(22))
+    herbs = "".join(f'<circle cx="{rng.uniform(-44,48):.0f}" cy="{rng.uniform(-22,26):.0f}" r="1.6" fill="#4E7A32"/>' for _ in range(14))
+    return (f'<g transform="translate({x} {y}) rotate({a}) scale({s})">'
+            f'<path d="{shape}" fill="#D9A55A" stroke="#A9773A" stroke-width="2"/>'
+            f'<path d="{shape}" fill="#EBC777" transform="scale(.86) translate(0 -1)"/>'
+            f'{spots}{crumbs}{herbs}</g>')
+
+
+def mayo_parm_chicken():
+    rng = random.Random(11)
+    p = [plate()]
+    p += [bean(x + rng.uniform(-3, 3), y + rng.uniform(-3, 3), rng.uniform(-75, -55)) for x, y in [(254, 250), (268, 242), (282, 232), (296, 220), (300, 196), (262, 268), (278, 258), (292, 246)]]
+    p.append(chicken_breast(168, 138, -16, 1.28, seed=1))
+    p.append(chicken_breast(170, 236, 6, 1.18, seed=2))
+    return canvas(p, seed=11)
+
+
 DISHES = {
     "crispy-peanut-lime-tofu-noodle-bowls": tofu_noodle_bowl,
     "halibut-with-tomatoes-olives-white-beans": halibut_tomato_beans,
@@ -431,6 +457,7 @@ DISHES = {
     "beyond-brat-sheet-pan-with-apples-onions-brussels-sprouts": beyond_brat_sheet_pan,
     "ginger-sesame-salmon-rice-bowls": salmon_rice_bowl,
     "mushroom-lentil-shepherd-s-pie": shepherds_pie,
+    "mayo-parmesan-baked-chicken": mayo_parm_chicken,
 }
 
 if __name__ == "__main__":
