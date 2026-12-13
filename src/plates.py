@@ -446,7 +446,143 @@ def mayo_parm_chicken():
     return canvas(p, seed=11)
 
 
+def broccoli(x, y, a, r=16):
+    k = r / 16
+    stem = f'<rect x="{x-4*k:.0f}" y="{y:.0f}" width="{8*k:.0f}" height="{20*k:.0f}" rx="{3*k:.0f}" fill="#A9C97A" stroke="#7FA357"/>'
+    buds = "".join(f'<circle cx="{x+dx*k:.0f}" cy="{y+dy*k:.0f}" r="{rr*k:.0f}" fill="#3F7A34" stroke="#2C5A26"/>'
+                   for dx, dy, rr in [(-9, -3, 9), (8, -4, 9), (0, -11, 9), (-4, 3, 8), (6, 4, 8)])
+    hi = "".join(f'<circle cx="{x+dx*k:.0f}" cy="{y+dy*k:.0f}" r="{2.2*k:.1f}" fill="#6FA34A"/>' for dx, dy in [(-10, -5), (6, -7), (-1, -13), (2, 1)])
+    return f'<g {rot(x,y,a)}>{stem}{buds}{hi}</g>'
+
+
+def almond_slice(x, y, a):
+    return (f'<g {rot(x,y,a)}><ellipse cx="{x:.0f}" cy="{y:.0f}" rx="9" ry="5" fill="#E6C48A" stroke="#B9874A"/>'
+            f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="6" ry="3" fill="#F7E6C2"/></g>')
+
+
+def rigatoni(x, y, a, w=34, h=17):
+    ridges = "".join(f'<line x1="{x-w/2+6+i*5:.0f}" y1="{y-h/2+2:.0f}" x2="{x-w/2+6+i*5:.0f}" y2="{y+h/2-2:.0f}"/>' for i in range(5))
+    return (f'<g {rot(x,y,a)}><rect x="{x-w/2:.0f}" y="{y-h/2:.0f}" width="{w}" height="{h}" rx="5" fill="#EFD28A" stroke="#C9A452"/>'
+            f'<g stroke="#D6B064" stroke-width="1.2">{ridges}</g>'
+            f'<ellipse cx="{x+w/2-3:.0f}" cy="{y:.0f}" rx="4" ry="{h/2-2:.0f}" fill="#C9A452"/></g>')
+
+
+def ricotta(x, y, r=12, rng=None):
+    rng = rng or random.Random(int(x * 7 + y))
+    lumps = "".join(f'<circle cx="{x+rng.uniform(-r*0.6, r*0.6):.0f}" cy="{y+rng.uniform(-r*0.5, r*0.5):.0f}" r="{rng.uniform(r*0.45, r*0.7):.0f}" fill="#FFFDF7"/>' for _ in range(4))
+    return (f'<circle cx="{x:.0f}" cy="{y+2:.0f}" r="{r}" fill="#E9E3D3"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#FFFDF7"/>{lumps}')
+
+
+def asparagus(x, y, a, tip=False, L=32):
+    h = L / 2
+    body = f'<rect x="{x-h:.0f}" y="{y-4.5:.0f}" width="{L}" height="9" rx="4" fill="#6FA34A" stroke="#4E7E34"/>'
+    scales = "".join(f'<path d="M{x-h+8+i*9:.0f} {y-3:.0f} l4 3 l-4 3" fill="none" stroke="#4E7E34" stroke-width="1.2"/>' for i in range(int(L // 10)))
+    point = (f'<path d="M{x+h-4:.0f} {y-6:.0f} Q{x+h+12:.0f} {y:.0f} {x+h-4:.0f} {y+6:.0f}Z" fill="#5C7E3A" stroke="#43602A"/>'
+             f'<path d="M{x+h-2:.0f} {y-3:.0f} l5 3 l-5 3" fill="none" stroke="#7E5A8A" stroke-width="1.2"/>') if tip else ""
+    return f'<g {rot(x,y,a)}>{body}{scales}{point}</g>'
+
+
+def zest(x, y, a):
+    return f'<path {rot(x,y,a)} d="M{x-7:.0f} {y:.0f} q7 -5 14 0" fill="none" stroke="#F2C81E" stroke-width="2.6" stroke-linecap="round"/>'
+
+
+def meatball(x, y, r=15, seed=0):
+    rng = random.Random(seed)
+    specks = "".join(f'<circle cx="{x+rng.uniform(-r*0.6, r*0.6):.0f}" cy="{y+rng.uniform(-r*0.6, r*0.6):.0f}" r="1.4" fill="#4A2A18"/>' for _ in range(4))
+    return (f'<circle cx="{x+1:.0f}" cy="{y+2:.0f}" r="{r}" fill="#4E2E1C" opacity=".35"/>'
+            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#7A4A2C" stroke="#5A3420"/>'
+            f'<ellipse cx="{x-r*0.3:.0f}" cy="{y-r*0.35:.0f}" rx="{r*0.45:.0f}" ry="{r*0.28:.0f}" fill="#A06D46"/>{specks}')
+
+
+def berries(rng, cx, cy, rx, ry, n=12):
+    out = [pool(cx, cy, rx, ry, "#8E1B2A", .95)]
+    for x, y in scatter(rng, n, cx, cy, rx * 0.8, ry * 0.8, 9):
+        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="6" fill="#B3263A" stroke="#7A1222"/><circle cx="{x-2:.0f}" cy="{y-2:.0f}" r="1.6" fill="#E46A7A"/>')
+    return "".join(out)
+
+
+def swirls(rng, cx, cy, rx, ry, n, dark="#D9A64B", light="#FFF4D6"):
+    out = []
+    for x, y in scatter(rng, n, cx, cy, rx, ry, 26):
+        out.append(f'<path d="M{x-12:.0f} {y+5:.0f} q12 -15 24 0" fill="none" stroke="{dark}" stroke-width="4" stroke-linecap="round"/>'
+                   f'<path d="M{x-8:.0f} {y+7:.0f} q8 -10 16 0" fill="none" stroke="{light}" stroke-width="3" stroke-linecap="round"/>')
+    return "".join(out)
+
+
+def pesto_salmon_polenta():
+    rng = random.Random(12)
+    p = [plate(), pool(178, 204, 100, 88, "#E9C25E", .95), pool(178, 202, 90, 78, "#F6DC8E", 1)]
+    p.append(swirls(rng, 178, 210, 78, 66, 7, "#E2B852", "#FBE9B4"))
+    p.append(flecks(rng, 22, 178, 214, 80, 66, "#FFF8E2", 2.2))
+    p.append(fillet(196, 164, -14, w=118, h=64, top="#EE9466", sear="#B0592A", edge="#8A4119", flakes="#F6B994"))
+    p.append(pool(196, 160, 48, 20, "#3F6E26", .9))
+    p.append(flecks(rng, 26, 196, 160, 44, 17, "#7FB04E", 2))
+    p.append(flecks(rng, 10, 196, 160, 40, 15, "#E9E1B8", 1.6))
+    p += [cherry_half(x, y, rng.uniform(0, 180), 13) for x, y in [(112, 238), (138, 268), (252, 246), (274, 212), (226, 274), (104, 200)]]
+    p += [cherry_whole(x, y, 12) for x, y in [(170, 282), (282, 176), (124, 166)]]
+    p.append(pool(196, 270, 60, 12, "#C2492E", .35))
+    p += [leaf(x, y, rng.uniform(0, 180), 22, "#4E9A3A", "#357028") for x, y in [(232, 196), (152, 152)]]
+    return canvas(p, seed=12)
+
+
+def orange_tofu():
+    rng = random.Random(13)
+    p = [bowl(rim="#2F3A45"), rice(rng, 140, 214, 62, 78, 130)]
+    p.append(pool(214, 160, 76, 58, "#D9792A", .45))
+    p += [cube(x, y, rng.uniform(0, 60), fill="#E08A2E", edge="#B5621A", hi="#F6B96A", s=24)
+          for x, y in [(186, 120), (216, 112), (244, 130), (200, 148), (230, 156), (258, 160), (174, 150), (214, 182)]]
+    p += [broccoli(x, y, rng.uniform(-40, 40), 17) for x, y in [(206, 236), (240, 216), (262, 248), (228, 262), (274, 196)]]
+    p += [scallion(x, y) for x, y in scatter(rng, 9, 218, 146, 54, 34, 12)]
+    p.append(sesame(rng, 26, 218, 146, 56, 36))
+    p += [zest(x, y, rng.uniform(0, 180)).replace("#F2C81E", "#F08A1E") for x, y in [(190, 134), (240, 146), (222, 126)]]
+    return canvas(p, seed=13)
+
+
+def trout_amandine():
+    rng = random.Random(14)
+    p = [plate()]
+    p += [potato(x, y, rng.uniform(0, 180), 16) for x, y in [(108, 160), (126, 132), (100, 196), (128, 214), (146, 176), (152, 146), (122, 246)]]
+    p += [bean(250 + rng.uniform(-6, 6), 226 + i * 9, rng.uniform(-30, -16)) for i in range(-3, 5)]
+    p.append(fillet(222, 150, -10, w=120, h=64, top="#F4C9A2", sear="#C98A4A", edge="#A0682E", flakes="#F9DCC0"))
+    p.append(pool(222, 152, 54, 24, "#B9752A", .4))
+    p += [almond_slice(x, y, rng.uniform(0, 180)) for x, y in scatter(rng, 14, 222, 150, 48, 20, 12)]
+    p.append(flecks(rng, 18, 222, 150, 52, 22, "#3E7A2C", 2))
+    p.append(lemon_wedge(176, 270, 12))
+    return canvas(p, seed=14)
+
+
+def lemon_ricotta_pasta():
+    rng = random.Random(15)
+    p = [plate(), pool(188, 192, 98, 90, "#F4ECD2", .9)]
+    p += [leaf(x, y, rng.uniform(0, 180), rng.uniform(26, 36), "#2F6A32", "#1F4A24") for x, y in scatter(rng, 10, 188, 192, 92, 84, 30)]
+    p += [rigatoni(x, y, rng.uniform(-90, 90)) for x, y in scatter(rng, 16, 188, 192, 86, 78, 28)]
+    p += [asparagus(x, y, rng.uniform(0, 180), tip=i % 2 == 0) for i, (x, y) in enumerate(scatter(rng, 8, 188, 192, 84, 76, 34))]
+    p += [ricotta(x, y, rng.uniform(9, 13), rng) for x, y in scatter(rng, 9, 188, 192, 80, 72, 30)]
+    p += [zest(x, y, rng.uniform(0, 180)) for x, y in scatter(rng, 10, 188, 192, 82, 74, 20)]
+    p += [shaving(x, y, rng.uniform(0, 90)) for x, y in scatter(rng, 8, 190, 190, 76, 70, 18)]
+    p.append(flecks(rng, 16, 190, 192, 80, 72))
+    p.append(lemon_wedge(268, 270, -35))
+    return canvas(p, seed=15)
+
+
+def swedish_meatballs():
+    rng = random.Random(16)
+    p = [plate(), pool(160, 200, 92, 84, "#E9D6A6", 1), pool(160, 198, 84, 76, "#F5E7C2", 1)]
+    p.append(swirls(rng, 150, 212, 60, 56, 6))
+    p.append(pool(176, 176, 70, 54, "#B07A42", .9))
+    p.append(pool(176, 174, 60, 44, "#C8955A", .7))
+    p += [meatball(x, y, 16, i) for i, (x, y) in enumerate([(150, 156), (184, 144), (214, 166), (162, 188), (196, 194), (226, 202), (132, 180)])]
+    p.append(flecks(rng, 20, 180, 176, 62, 46, "#3E7A2C", 2))
+    p.append(berries(rng, 258, 258, 34, 26))
+    return canvas(p, seed=16)
+
+
 DISHES = {
+    "pesto-salmon-with-roasted-cherry-tomatoes-parmesan-polenta": pesto_salmon_polenta,
+    "crispy-orange-tofu-with-broccoli-rice": orange_tofu,
+    "trout-amandine-with-green-beans-roasted-potatoes": trout_amandine,
+    "lemon-ricotta-pasta-with-spinach-asparagus": lemon_ricotta_pasta,
+    "impossible-swedish-meatballs-with-mashed-potatoes": swedish_meatballs,
     "crispy-peanut-lime-tofu-noodle-bowls": tofu_noodle_bowl,
     "halibut-with-tomatoes-olives-white-beans": halibut_tomato_beans,
     "winter-salad-with-roasted-delicata-kale": winter_salad,
