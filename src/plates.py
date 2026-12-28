@@ -577,7 +577,91 @@ def swedish_meatballs():
     return canvas(p, seed=16)
 
 
+def mushroom_slice(x, y, a, s=1.0):
+    return (f'<g transform="translate({x:.0f} {y:.0f}) rotate({a:.0f}) scale({s})">'
+            f'<path d="M-17 2 Q-16 -15 0 -15 Q16 -15 17 2 Q10 6 5 2 L5 14 Q0 18 -5 14 L-5 2 Q-10 6 -17 2Z" fill="#C4935A" stroke="#7A4E28" stroke-width="2"/>'
+            f'<path d="M-11 -1 Q-9 -9 0 -9 Q9 -9 11 -1" fill="none" stroke="#8A5A30" stroke-width="2.4"/></g>')
+
+
+def pepper_strip(x, y, a, L=44):
+    return (f'<g {rot(x,y,a)}><path d="M{x-L/2:.0f} {y:.0f} q{L/2:.0f} -14 {L} 0" fill="none" stroke="#A82519" stroke-width="12" stroke-linecap="round"/>'
+            f'<path d="M{x-L/2:.0f} {y:.0f} q{L/2:.0f} -14 {L} 0" fill="none" stroke="#DE4A32" stroke-width="8" stroke-linecap="round"/></g>')
+
+
+def greek_salmon():
+    rng = random.Random(17)
+    p = [plate(), rice(rng, 136, 176, 62, 74, 130)]
+    p += [zest(x, y, rng.uniform(0, 180)) for x, y in scatter(rng, 8, 124, 172, 44, 56, 18)]
+    p.append(fillet(212, 146, -12, w=124, h=66, top="#EE9466", sear="#B0592A", edge="#8A4119", flakes="#F6B994"))
+    p.append(flecks(rng, 26, 212, 146, 50, 22, "#4F6B3A", 1.8))
+    p += [pool(232, 238, 48, 40, "#E3DED0", 1), pool(232, 236, 45, 37, "#FFFEFA", 1)]
+    p += [cucumber(x, y, 10) for x, y in [(214, 228), (242, 222), (250, 246), (224, 252)]]
+    p.append(flecks(rng, 14, 232, 236, 36, 28, "#4E8A3A", 2))
+    p += [cherry_whole(x, y, 12) for x, y in [(150, 268), (176, 256), (164, 290)]]
+    p.append(lemon_wedge(108, 258, 25))
+    return canvas(p, seed=17)
+
+
+def fish_tacos():
+    rng = random.Random(18)
+    p = [plate()]
+    for i, cy in enumerate((116, 190, 264)):
+        w = 92 if i == 1 else 78
+        p.append(f'<ellipse cx="188" cy="{cy}" rx="{w}" ry="33" fill="#EFD79A" stroke="#C9A452" stroke-width="2"/>')
+        p += [f'<path {rot(x, y, rng.uniform(0, 180))} d="M{x-13:.0f} {y:.0f} q13 -9 26 0" fill="none" stroke="{c}" stroke-width="4" stroke-linecap="round"/>'
+              for x, y in scatter(rng, 18, 188, cy, w * 0.78, 20, 10) for c in [rng.choice(["#7B2D5C", "#9A3F78", "#B66A97"])]]
+        p += [cube(188 + dx, cy + rng.uniform(-6, 4), rng.uniform(-20, 20), fill="#F3E6CC", edge="#B9843F", hi="#D9A35A", s=26) for dx in (-40, -6, 28)]
+        p.append(avocado_slice(188 + 38, cy + 10, -12))
+        p.append(f'<path d="M{188-w*0.6:.0f} {cy+4} q14 -14 28 0 t28 0 t28 0" fill="none" stroke="#FFFEFA" stroke-width="4" stroke-linecap="round"/>')
+        p += [leaf(x, y, rng.uniform(0, 180), 14, "#4E9A3A", "#357028") for x, y in scatter(rng, 4, 188, cy, w * 0.6, 14, 20)]
+    p.append(lemon_wedge(292, 226, -60).replace("#F2D23A", "#7DB04A").replace("#C9A71C", "#4E7E34").replace("#FBEA8A", "#D3E8A0"))
+    return canvas(p, seed=18)
+
+
+def mushroom_risotto():
+    rng = random.Random(19)
+    p = [bowl(), pool(188, 190, 122, 122, "#EAD9AE", 1), pool(188, 188, 112, 112, "#F3E6C4", 1)]
+    p.append("".join(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="6" ry="3" fill="#FFF8E4" stroke="#DCC58E" stroke-width=".8" {rot(x,y,rng.uniform(0,180))}/>' for x, y in scatter(rng, 170, 188, 188, 112, 112, 11, 5000)))
+    p += [mushroom_slice(x, y, rng.uniform(-70, 70), 1.15) for x, y in scatter(rng, 11, 186, 184, 74, 70, 38)]
+    p += [shaving(x, y, rng.uniform(0, 180)) for x, y in scatter(rng, 12, 188, 188, 92, 88, 26)]
+    p += [thyme(x, y, a) for x, y, a in [(150, 128, 30), (236, 206, -40), (166, 252, 10)]]
+    p.append(flecks(rng, 20, 188, 188, 100, 98))
+    return canvas(p, seed=19)
+
+
+def tomato_soup_grilled_cheese():
+    rng = random.Random(20)
+    p = [plate(), f'<circle cx="154" cy="164" r="92" fill="#2F3A45"/><circle cx="154" cy="164" r="82" fill="#C8432A"/><circle cx="154" cy="164" r="74" fill="#DB5A36"/>']
+    p.append('<path d="M116 164 q0 -36 38 -36 q34 0 34 32 q0 26 -30 26 q-22 0 -22 -18 q0 -14 16 -14" fill="none" stroke="#FBE9D6" stroke-width="6" stroke-linecap="round"/>')
+    p.append(flecks(rng, 18, 154, 164, 60, 60))
+    for x, y, a in [(242, 236, -14), (184, 286, 14)]:
+        p.append(f'<g transform="translate({x} {y}) rotate({a})"><path d="M-46 30 L46 30 L0 -40Z" fill="#F2A72E" stroke="#D2861A" stroke-width="10" stroke-linejoin="round"/>'
+                 f'<path d="M-44 24 L44 24 L0 -40Z" fill="#D9A052" stroke="#9A642A" stroke-width="6" stroke-linejoin="round"/>'
+                 f'<path d="M-32 17 L32 17 L0 -28Z" fill="#E9BE78"/><path d="M-16 12 L8 -10 M2 12 L16 -2" stroke="#B5793A" stroke-width="4" stroke-linecap="round"/></g>')
+    return canvas(p, seed=20)
+
+
+def halloumi_bowl():
+    rng = random.Random(21)
+    p = [bowl(), pool(188, 190, 120, 120, "#EBDDBB", 1)]
+    p.append("".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3" fill="{rng.choice(["#F8EFD6", "#D9C08A", "#A8553A"])}"/>' for x, y in scatter(rng, 330, 188, 190, 118, 118, 8, 7000)))
+    p += [leaf(x, y, rng.uniform(0, 180), 38) for x, y in [(112, 134), (136, 112), (104, 166), (142, 146), (166, 100)]]
+    p += [pepper_strip(x, y, a) for x, y, a in [(248, 124, 30), (270, 150, 50), (234, 146, 15), (274, 180, 70)]]
+    p += [cucumber(x, y, 15) for x, y in [(110, 222), (130, 246), (152, 268), (122, 200)]]
+    p += [cherry_half(x, y, rng.uniform(0, 180), 14) for x, y in [(232, 268), (262, 246), (204, 282), (282, 218)]]
+    for x, y, a in [(172, 172, -18), (204, 200, 8), (186, 228, -10)]:
+        p.append(f'<g {rot(x,y,a)}><rect x="{x-38}" y="{y-18}" width="76" height="36" rx="6" fill="#F7E7BE" stroke="#C08A3A" stroke-width="2"/>'
+                 f'<rect x="{x-32}" y="{y-13}" width="64" height="26" rx="5" fill="#DFA24C"/><path d="M{x-22} {y-6} h28 M{x-8} {y+5} h30" stroke="#B87430" stroke-width="4" stroke-linecap="round"/></g>')
+    p.append(flecks(rng, 26, 188, 196, 92, 88, "#3E7A2C", 2))
+    return canvas(p, seed=21)
+
+
 DISHES = {
+    "greek-salmon-with-lemon-rice-cucumber-dill-yogurt": greek_salmon,
+    "grouper-tacos-with-citrus-slaw-avocado": fish_tacos,
+    "mushroom-risotto-with-thyme-parmesan": mushroom_risotto,
+    "roasted-red-pepper-tomato-soup-with-grilled-cheese": tomato_soup_grilled_cheese,
+    "crispy-halloumi-bowls-with-quinoa-lemon-herb-dressing": halloumi_bowl,
     "pesto-salmon-with-roasted-cherry-tomatoes-parmesan-polenta": pesto_salmon_polenta,
     "crispy-orange-tofu-with-broccoli-rice": orange_tofu,
     "trout-amandine-with-green-beans-roasted-potatoes": trout_amandine,
